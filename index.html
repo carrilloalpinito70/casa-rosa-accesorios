@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8f1d35">
+  <title>Casa Rosa | Catálogo de accesorios</title>
+  <style>
+    :root {
+      --wine: #8f1d35;
+      --wine-dark: #651126;
+      --rose: #d9a8ad;
+      --blush: #f7ecea;
+      --cream: #fffaf3;
+      --gold: #c89b42;
+      --ink: #40282a;
+      --muted: #80696b;
+      --white: #fff;
+      --shadow: 0 12px 35px rgba(103, 37, 50, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(20px, calc((100% - 1180px) / 2));
+      background: rgba(255, 250, 243, .96);
+      border-bottom: 1px solid #eee1dc;
+      backdrop-filter: blur(12px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--wine);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--rose);
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--wine);
+      font-size: 20px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-button {
+      position: relative;
+      width: 43px;
+      height: 43px;
+      border: 1px solid #ead8d4;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--wine);
+      font-size: 19px;
+    }
+    .count {
+      position: absolute;
+      right: -3px;
+      top: -4px;
+      min-width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--wine);
+      color: white;
+      font-size: 10px;
+    }
+
+    .hero {
+      min-height: 290px;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 30%, rgba(216, 175, 102, .22), transparent 18%),
+        linear-gradient(135deg, #fffaf3 0%, #f8ebe7 100%);
+    }
+    .hero-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #f3dedb;
+      color: var(--wine);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 690px;
+      margin: 14px 0 12px;
+      color: var(--wine-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: .98;
+      letter-spacing: -3px;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero p {
+      max-width: 610px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    .hero-gift {
+      width: 260px;
+      height: 260px;
+      justify-self: end;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(200, 155, 66, .35);
+      border-radius: 50%;
+      color: var(--wine);
+      font-family: Georgia, serif;
+      font-size: 76px;
+      text-align: center;
+      transform: rotate(6deg);
+    }
+
+    .catalog-shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 28px auto 70px;
+    }
+    .tools {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .search-wrap { position: relative; }
+    .search-wrap span {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+    .search {
+      width: 100%;
+      height: 50px;
+      padding: 0 18px 0 44px;
+      border: 1px solid #e7d7d2;
+      border-radius: 16px;
+      background: var(--white);
+      color: var(--ink);
+      outline: none;
+    }
+    .search:focus { border-color: var(--wine); box-shadow: 0 0 0 4px rgba(143,29,53,.08); }
+    .result-count { color: var(--muted); font-size: 14px; white-space: nowrap; }
+
+    .category-bar {
+      display: flex;
+      gap: 8px;
+      margin: 0 -4px 22px;
+      padding: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .category-bar::-webkit-scrollbar { display: none; }
+    .category {
+      flex: 0 0 auto;
+      min-height: 42px;
+      padding: 9px 16px;
+      border: 1px solid #eadbd7;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .category.active {
+      border-color: var(--wine);
+      background: var(--wine);
+      color: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #eee2de;
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 5px 20px rgba(85, 51, 55, .04);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card-image {
+      position: relative;
+      height: 270px;
+      overflow: hidden;
+      background: #f3eae6;
+      cursor: zoom-in;
+    }
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transition: transform .35s ease;
+    }
+    .card:hover .card-image img { transform: scale(1.025); }
+    .favorite {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.94);
+      color: var(--wine);
+      box-shadow: 0 4px 12px rgba(82,43,48,.12);
+      font-size: 17px;
+    }
+    .favorite.on { background: var(--wine); color: white; }
+    .card-body { padding: 15px; }
+    .category-name {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+    .card h3 {
+      min-height: 44px;
+      margin: 6px 0 12px;
+      color: var(--ink);
+      font-family: Georgia, serif;
+      font-size: 19px;
+      line-height: 1.18;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price { color: var(--wine); font-size: 17px; font-weight: 900; }
+    .details {
+      min-height: 38px;
+      padding: 8px 11px;
+      border: 1px solid #e5cfd0;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--wine);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 60px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .care {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 30px;
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto 70px;
+      padding: 32px;
+      border-radius: 24px;
+      background: var(--blush);
+    }
+    .care h2 {
+      margin: 0;
+      color: var(--wine-dark);
+      font-family: Georgia, serif;
+      font-size: 34px;
+    }
+    .care ul {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .care li::before { content: "•"; margin-right: 8px; color: var(--gold); }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(69, 37, 40, .58);
+      backdrop-filter: blur(8px);
+    }
+    .modal-panel {
+      position: relative;
+      width: min(900px, 100%);
+      max-height: 90vh;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: 0 24px 80px rgba(60,20,25,.28);
+    }
+    .modal-image { min-height: 520px; background: #f3eae6; }
+    .modal-image img { width: 100%; height: 100%; object-fit: contain; }
+    .modal-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px;
+    }
+    .modal-info h2 {
+      margin: 8px 0 12px;
+      color: var(--wine-dark);
+      font-family: Georgia, serif;
+      font-size: 34px;
+    }
+    .modal-price { margin-bottom: 20px; color: var(--wine); font-size: 28px; font-weight: 900; }
+    .whatsapp {
+      min-height: 52px;
+      border: 0;
+      border-radius: 13px;
+      background: #277d50;
+      color: white;
+      font-weight: 900;
+    }
+    .close {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.94);
+      color: var(--ink);
+      font-size: 20px;
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #277d50;
+      color: white;
+      box-shadow: 0 10px 28px rgba(39,125,80,.28);
+      text-decoration: none;
+      font-weight: 900;
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-gift { width: 210px; height: 210px; font-size: 58px; }
+    }
+    @media (max-width: 720px) {
+      .topbar { height: 64px; padding: 0 14px; }
+      .brand { font-size: 20px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .hero { min-height: 270px; }
+      .hero-inner { width: calc(100% - 28px); }
+      .hero h1 { font-size: 46px; letter-spacing: -2px; }
+      .hero p { max-width: 90%; font-size: 15px; }
+      .hero-gift { display: none; }
+      .catalog-shell { width: calc(100% - 24px); margin-top: 18px; }
+      .tools { grid-template-columns: 1fr; gap: 6px; }
+      .result-count { text-align: right; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card { border-radius: 14px; }
+      .card-image { height: 205px; }
+      .card-body { padding: 12px; }
+      .card h3 { min-height: 40px; font-size: 16px; }
+      .price { font-size: 15px; }
+      .details { padding: 8px; }
+      .care {
+        grid-template-columns: 1fr;
+        width: calc(100% - 24px);
+        gap: 18px;
+        padding: 24px 20px;
+      }
+      .care h2 { font-size: 28px; }
+      .care ul { grid-template-columns: 1fr; }
+      .modal { align-items: end; padding: 0; }
+      .modal-panel {
+        width: 100%;
+        max-height: 92vh;
+        grid-template-columns: 1fr;
+        border-radius: 22px 22px 0 0;
+      }
+      .modal-image { height: 48vh; min-height: 260px; }
+      .modal-info { padding: 22px; }
+      .modal-info h2 { font-size: 27px; }
+      .floating-whatsapp span { display: none; }
+      .floating-whatsapp { width: 50px; height: 50px; justify-content: center; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">CR</span> Casa Rosa</div>
+    <div class="nav-actions">
+      <button class="icon-button" id="favoritesOnly" aria-label="Ver favoritos">♡ <span class="count" id="favoriteCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">Catálogo navideño</span>
+        <h1>Regala accesorios con <em>amor</em></h1>
+        <p>Encuentra llaveros, cadenas, pulseras, anillos y aretes para regalar o darte un detalle especial.</p>
+      </div>
+      <div class="hero-gift" aria-hidden="true">🎁</div>
+    </section>
+
+    <section class="catalog-shell" id="catalogo">
+      <div class="tools">
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input class="search" id="search" type="search" placeholder="Buscar por nombre o categoría">
+        </label>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <nav class="category-bar" id="categoryBar" aria-label="Categorías"></nav>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="care">
+      <h2>Cuidados para tus accesorios</h2>
+      <ul>
+        <li>No aplicar crema, shampoo o perfume directamente.</li>
+        <li>No dormir, bañarse ni hacer ejercicio con ellos.</li>
+        <li>Guardarlos por separado y limpiar con paño seco.</li>
+        <li>Evitar el uso diario para conservar el acabado.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+      <div class="modal-image"><img id="modalImage" alt=""></div>
+      <div class="modal-info">
+        <span class="category-name" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-price" id="modalPrice"></div>
+        <button class="whatsapp" id="modalWhatsApp">Consultar por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <a class="floating-whatsapp" id="floatingWhatsApp" href="https://wa.me/573155904646" target="_blank" rel="noopener">
+    <span>◉</span><span>Escríbenos</span>
+  </a>
+
+  <script src="catalog_products.js"></script>
+  <script>
+    const products = window.CATALOG_PRODUCTS || [];
+    const categories = ["Todos", ...new Set(products.map(p => p.category))];
+    let activeCategory = "Todos";
+    let favoritesOnly = false;
+    const favorites = new Set(JSON.parse(localStorage.getItem("casaRosaFavorites") || "[]"));
+
+    const categoryBar = document.getElementById("categoryBar");
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const resultCount = document.getElementById("resultCount");
+    const favoriteCount = document.getElementById("favoriteCount");
+
+    function formatPrice(value) {
+      return value ? `$ ${value}` : "Consultar precio";
+    }
+
+    function saveFavorites() {
+      localStorage.setItem("casaRosaFavorites", JSON.stringify([...favorites]));
+      favoriteCount.textContent = favorites.size;
+    }
+
+    function renderCategories() {
+      categoryBar.innerHTML = categories.map(category =>
+        `<button class="category ${category === activeCategory ? "active" : ""}" data-category="${category}">${category}</button>`
+      ).join("");
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const filtered = products.filter(product => {
+        const matchesCategory = activeCategory === "Todos" || product.category === activeCategory;
+        const matchesSearch = !query || `${product.name} ${product.ref} ${product.category}`.toLowerCase().includes(query);
+        const matchesFavorite = !favoritesOnly || favorites.has(product.ref);
+        return matchesCategory && matchesSearch && matchesFavorite;
+      });
+
+      resultCount.textContent = `${filtered.length} accesorio${filtered.length === 1 ? "" : "s"}`;
+      grid.innerHTML = filtered.length ? filtered.map((product, index) => `
+        <article class="card">
+          <div class="card-image" data-open="${index}">
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+          </div>
+          <button class="favorite ${favorites.has(product.ref) ? "on" : ""}" data-favorite="${product.ref}" aria-label="Agregar a favoritos">${favorites.has(product.ref) ? "♥" : "♡"}</button>
+          <div class="card-body">
+            <span class="category-name">${product.category}</span>
+            <h3>${product.name}</h3>
+            <div class="card-foot">
+              <span class="price">${formatPrice(product.price)}</span>
+              <button class="details" data-open="${index}">Ver detalle</button>
+            </div>
+          </div>
+        </article>
+      `).join("") : `<div class="empty"><strong>No encontramos accesorios con esa búsqueda.</strong><br>Prueba otra palabra o categoría.</div>`;
+    }
+
+    categoryBar.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      favoritesOnly = false;
+      renderCategories();
+      render();
+    });
+
+    search.addEventListener("input", render);
+
+    grid.addEventListener("click", event => {
+      const favorite = event.target.closest("[data-favorite]");
+      if (favorite) {
+        const ref = favorite.dataset.favorite;
+        favorites.has(ref) ? favorites.delete(ref) : favorites.add(ref);
+        saveFavorites();
+        render();
+        return;
+      }
+      const open = event.target.closest("[data-open]");
+      if (open) openModal(Number(open.dataset.open));
+    });
+
+    document.getElementById("favoritesOnly").addEventListener("click", () => {
+      favoritesOnly = !favoritesOnly;
+      render();
+    });
+
+    function openModal(index) {
+      const query = search.value.trim().toLowerCase();
+      const filtered = products.filter(product => {
+        const matchesCategory = activeCategory === "Todos" || product.category === activeCategory;
+        const matchesSearch = !query || `${product.name} ${product.ref} ${product.category}`.toLowerCase().includes(query);
+        const matchesFavorite = !favoritesOnly || favorites.has(product.ref);
+        return matchesCategory && matchesSearch && matchesFavorite;
+      });
+      const product = filtered[index];
+      if (!product) return;
+      document.getElementById("modalImage").src = product.image;
+      document.getElementById("modalImage").alt = product.name;
+      document.getElementById("modalCategory").textContent = product.category;
+      document.getElementById("modalTitle").textContent = product.name;
+      document.getElementById("modalPrice").textContent = formatPrice(product.price);
+      document.getElementById("modalWhatsApp").onclick = () => {
+        const message = `Hola Casa Rosa, quiero consultar el producto ${product.name} (página ${product.page}).`;
+        window.open(`https://wa.me/573155904646?text=${encodeURIComponent(message)}`, "_blank");
+      };
+      document.getElementById("modal").hidden = false;
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      document.getElementById("modal").hidden = true;
+    });
+    document.getElementById("modal").addEventListener("click", event => {
+      if (event.target.id === "modal") event.currentTarget.hidden = true;
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") document.getElementById("modal").hidden = true;
+    });
+
+    saveFavorites();
+    renderCategories();
+    render();
+  </script>
+</body>
+</html>
